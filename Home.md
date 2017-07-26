@@ -1,0 +1,1 @@
+This wiki simply contains a few odds and ends that I felt were beyond the scope of a README.
