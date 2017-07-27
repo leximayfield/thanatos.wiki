@@ -59,7 +59,7 @@ Pretty much what it says on the tin.  However, there is nuance to this - I'd lik
 
 ### Hardware rendering
 
-No, not an actual 3D renderer driven by the GPU, at least not yet and definitely not for 1.0.  Rather, I'd like to use the GPU to assist the existing software renderer.  The 3D renderer should render to its own texture and be mostly left alone, but there is also a considerable amount of 2D stuff to render like the HUD, Status Bar, the menus, and the rest of the interface and I would like this to be largely GPU driven.  Using the GPU here gives us things like truecolor, transparency, scaling, and such for free.
+No, not an actual 3D renderer driven by the GPU, at least not yet and definitely not for 1.0.  Rather, I'd like to use the GPU to assist the existing software renderer.  The software 3D renderer should render to its own texture and be mostly left alone, but there is also a considerable amount of 2D stuff to render like the HUD, Status Bar, the menus, and the rest of the interface and I would like this to be largely GPU driven.  Using the GPU here gives us things like truecolor, transparency, scaling, and such for free.
 
 The current in-progress hardware renderer uses OpenGL 3.3, but the implementation is intended to be pluggable, so if somebody wants to substitute in a Direct3D or OpenGL ES variant later on, they can feel free.
 
