@@ -1,4 +1,18 @@
-This project has two main roadmaps, the Javascript part and the not-Javascript part.
+## Where are we even going?
+
+I've been a Doom modder for a long time, but I have always been fascinated by Quake 2.  Doom might have been the first heavily modded game, but it was Quake 2 that actually hit on a great modding architecture, and that was to separate the game and renderer completely.  To make a mod, you took the Quake 2 gameplay source, modified it to your liking, and loaded it with Quake 2.  That was it.
+
+And it worked beautifully.  The mods that were created with Quake 2 or games that shared its architecture - such as Half Life or Source Engine - were incredible, and far afield of what was possible with the original Doom or Quake 1.
+
+Doom modding is certainly easier to start with and make small, insubstantial changes with.  However, the expectation that the mod fit into a WAD file and that the engine correctly parse, interpret the dozens of domain-specific lumps, and worse *provide backwards compatibility* results in...well, it results in GZDoom.  Tons of features, endless flexibility if you know what buttons to push, but an enormously complicated beast.
+
+I want to bring the Quake 2 model of modding to a Doom port.  Actually, scratch that, I want Thanatos to be a 2.5D game engine that just so happens to play a reasonable facsimile of Doom out of the box†.
+
+Thanatos is **not** meant to be a port that can play the combined creative output of the Doom community without modification.  GZDoom already exists.  So does Eternity, PrBoom+, Chocolate Doom and countless others.  I am fine with modest affordances for existing mods, but if such a feature would considerably complicate the code and only be of interest to existing Doom mods, I'd rather not implement it, or at the very least keep it in a separate branch.  Besides, even if I wanted to, supporting those sorts of things would massively blow up the scope of the project.
+
+Backwards compatibility is an interesting subject.  Since the gameloop is going to be in a scripting language, any update made to the gameloop in mainline would either have to be backported by hand or simply left alone.  That leaves engine improvements and the API barrier between the scripting language and the engine.  I think it's a little early to make promises on that front.  It was my recollection that sometimes updates to Quake or Half Life could break mods, if that's any indication.
+
+Now with the introduction out of the way, this project has two main roadmaps, the Javascript part and the not-Javascript part:
 
 ## Javascript
 
@@ -22,3 +36,7 @@ In the task of converting the source, the most visible problem is that Javascrip
 - A number can be coerced to an unsigned 32-bit integer by zero-right-shifting it with 0. `(1 - 3) >>> 0`
 - The odd semantics of integer multiplication of potentially large numbers can be simulated with [Math.imul()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/imul).
 - Fixed-point multiplication and division can be implemented in C functions.
+
+---
+
+† I am aware that GZDoom at this point is so flexible and has so many things put in the definition files that you could make a serious argument that it is already is a game engine that just so happens to play Doom/Heretic/Hexen/Strife/Total Conversions out of the box.  However, my goal is to do so without the gigantic underlying codebase, the mountain of domain-specific definition files or the domain-specific scripting languages.
