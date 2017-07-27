@@ -26,7 +26,7 @@ As is says on the tin, this goal is to get as much as possible of the game loop 
 
 Chocolate Doom has demo compatibility built in, and I would hate to lose demo compatibility unless it was strictly necessary.  It's also a good way to ensure whatever replacement code we write is similar to the original.  However, if it is **absolutely** necessary to ditch demo compatibility to proceed, I don't mind pitching it.
 
-The question is where do we draw the line.  Personally, I just want demo compatibility that's good enough to run the built in demos.  Since we can't include those demos in a test suite, I suggest finding a reasonable subset of a few dozen demos that prove stability, including a smattering that exercise some specific easily-overlooked quirk.  I'd like to get automated testing of these on every commit set up, if possible.  As for the actual line, I'd say that emulation of undefined behavior is not desirable unless the fix is trivial.
+The question is where do I draw the line.  Personally, I just want demo compatibility that's good enough to run the built in demos.  Since we can't include those demos in a test suite, I suggest finding a reasonable subset of a few dozen demos that prove stability, including a smattering that exercise some specific easily-overlooked quirk.  I'd like to get automated testing of these on every commit set up, if possible.  As for the actual line, I'd say that emulation of undefined behavior is not desirable unless the fix is trivial.
 
 ### Numeric types
 
@@ -36,6 +36,12 @@ In the task of converting the source, the most visible problem is that Javascrip
 - A number can be coerced to an unsigned 32-bit integer by zero-right-shifting it with 0. `(1 - 3) >>> 0`
 - The odd semantics of integer multiplication of potentially large numbers can be simulated with [Math.imul()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/imul).
 - Fixed-point multiplication and division can be implemented in C functions.
+
+### Loading scripts
+
+To start, game scripts should live on and be loaded from the hard drive.  The scripts should be located in their own subfolder of the game directory, like... `game` or `based2` or something similar.
+
+Scripts in ZIP files that mirror the on-disk file layout could be an interesting future endeavor, though not a priority before 1.0.  Scripts that live in WAD files are not a priority, and frankly is not something I care to ever implement without an incredibly good reason.
 
 ---
 
